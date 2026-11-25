@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="160" alt="Barkeep logo"></p>
+
 # 🍺 Barkeep
 
 **The tavern notice board of Gno.land.** Post a task, put GNOT on it, and pay whoever gets it done, with no middleman and no admin key.
