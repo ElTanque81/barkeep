@@ -17,6 +17,8 @@ fi
 
 CHAIN_ID="${CHAIN_ID:-onyx-1}"
 REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
+GAS_WANTED="${GAS_WANTED:-100000000}"
+GAS_FEE="${GAS_FEE:-$((GAS_WANTED / 1000))ugnot}"
 GNOKEY="${GNOKEY:-$(command -v gnokey || echo ./gnokey)}"
 SRC_NS="${SRC_NS:-$(sed -n 's#^module = "gno.land/r/\([^/]*\)/barkeep"#\1#p' r/barkeep/gnomod.toml)}"
 
@@ -46,7 +48,7 @@ deploy() {
   "$GNOKEY" maketx addpkg \
     -pkgpath "$path" \
     -pkgdir "$dir" \
-    -gas-fee 30000ugnot -gas-wanted 30000000 \
+    -gas-fee "$GAS_FEE" -gas-wanted "$GAS_WANTED" \
     -chainid "$CHAIN_ID" -remote "$REMOTE" \
     "$KEY"
   echo
