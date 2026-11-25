@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"gno.land/p/eltanque81/bounty/v0"
+	"gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0"
 	"gno.land/p/moul/txlink/v0"
 	"gno.land/p/nt/markdown/sanitize/v0"
 	"gno.land/p/nt/mux/v0"
@@ -185,7 +185,7 @@ func renderHelp(res *mux.ResponseWriter, _ *mux.Request) {
 - Changed your mind? **Cancel** an open bounty and get a full refund.
 - Every rejection, abandoned claim and payout is public, on both sides.
 
-**For builders:** the board logic is the pure package ` + "`gno.land/p/eltanque81/bounty/v0`" + `. Import it to give your DAO, game or project its own bounty board.
+**For builders:** the board logic is the pure package ` + "`gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0`" + `. Import it to give your DAO, game or project its own bounty board.
 
 [Back to the board](` + link("") + `)
 ` + footer())

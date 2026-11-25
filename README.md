@@ -8,15 +8,16 @@ It ships as two pieces:
 
 | Piece | Path | What it is |
 |---|---|---|
-| **Realm** | `gno.land/r/eltanque81/barkeep` | The live bounty board: GNOT escrow, payouts and a full UI rendered directly in gnoweb |
-| **Package** | `gno.land/p/eltanque81/bounty/v0` | A reusable, coin-agnostic bounty engine any realm can import (DAOs, games, project treasuries) |
+| **Realm** | `gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep` | The live bounty board: GNOT escrow, payouts and a full UI rendered directly in gnoweb |
+| **Package** | `gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0` | A reusable, coin-agnostic bounty engine any realm can import (DAOs, games, project treasuries) |
 
 > Built for the [Gnome Tavern Hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
 ## Live deployment (testnet `onyx-1`)
 
-- Realm: _(link added after deployment)_
-- Package: _(link added after deployment)_
+- Realm: [onyx.testnets.gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep](https://onyx.testnets.gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep)
+- Package: [onyx.testnets.gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0](https://onyx.testnets.gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0)
+- Deploy txs: `vtenS0Cs0pNSdd8xmMPO7eF5y25BVGU4ZrZkM8Xukeg=` (package, height 1410699), `dXuYAdUC1TPqXdnmJYjo90za2iTx5QyYr0yAXUcDz5U=` (realm, height 1410706)
 
 ## Why
 
@@ -78,7 +79,7 @@ Each address has public stats on both sides of the table:
 ### With gnokey
 
 ```sh
-REALM=gno.land/r/eltanque81/barkeep
+REALM=gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep
 NET="-chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443"
 
 # post a 5 GNOT bounty with a 48h claim window
@@ -101,7 +102,7 @@ Read-only helpers for other realms and clients: `GetBounty(id)`, `Reputation(add
 
 ## For builders: import the bounty engine
 
-`gno.land/p/eltanque81/bounty/v0` contains the whole state machine (bounties, deadlines, history, reputation, leaderboard) and **never touches coins**. Your realm decides who is acting and holds the escrow; the package tells you when to pay. That makes it usable with GNOT, GRC20 tokens, points or anything else.
+`gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0` contains the whole state machine (bounties, deadlines, history, reputation, leaderboard) and **never touches coins**. Your realm decides who is acting and holds the escrow; the package tells you when to pay. That makes it usable with GNOT, GRC20 tokens, points or anything else.
 
 ```go
 package mydao
@@ -109,7 +110,7 @@ package mydao
 import (
 	"time"
 
-	"gno.land/p/eltanque81/bounty/v0"
+	"gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0"
 )
 
 var board = bounty.NewBoard(bounty.Config{MinReward: 1, ReviewWindow: 48 * time.Hour})
@@ -181,7 +182,7 @@ deploy.sh           testnet deployment with gnokey
 - GRC20 rewards (e.g. pay bounties in project tokens)
 - Multiple contributors topping up one bounty (crowdfunded bounties)
 - Optional arbiter for disputes (a third address chosen at post time)
-- Bounty templates for DAOs via `gno.land/p/eltanque81/bounty/v0`
+- Bounty templates for DAOs via `gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0`
 
 ## License
 

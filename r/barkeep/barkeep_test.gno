@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"gno.land/p/eltanque81/bounty/v0"
+	"gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0"
 	"gno.land/p/nt/testutils/v0"
 	"gno.land/p/nt/uassert/v0"
 	"gno.land/p/nt/urequire/v0"
@@ -17,7 +17,7 @@ var (
 	alice    = testutils.TestAddress("alice") // poster
 	bob      = testutils.TestAddress("bob")   // hunter
 	carol    = testutils.TestAddress("carol") // bystander
-	realmAdr = chain.PackageAddress("gno.land/r/eltanque81/barkeep")
+	realmAdr = chain.PackageAddress("gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep")
 )
 
 func reset() {

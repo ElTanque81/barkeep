@@ -15,7 +15,7 @@
 //   - Unclaim: the hunter gives the bounty back.
 //   - Cancel:  poster withdraws an open bounty and gets a full refund.
 //
-// The board logic lives in the reusable pure package gno.land/p/eltanque81/bounty/v0.
+// The board logic lives in the reusable pure package gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0.
 package barkeep
 
 import (
@@ -25,7 +25,7 @@ import (
 	"strconv"
 	"time"
 
-	"gno.land/p/eltanque81/bounty/v0"
+	"gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v0"
 )
 
 const denom = "ugnot"
