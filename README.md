@@ -15,6 +15,10 @@ It ships as two pieces:
 
 > Built for the [Gnome Tavern Hackathon](https://dorahacks.io/hackathon/gnome-tavern/detail).
 
+## Demo video
+
+▶️ [Watch the demo on YouTube](https://youtu.be/KoQ4hDvsmLA) (3 min, recorded on a local gnodev devnet running the deployed code)
+
 ## Live deployment (testnet `onyx-1`)
 
 - Realm: [onyx.testnets.gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep](https://onyx.testnets.gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep)
