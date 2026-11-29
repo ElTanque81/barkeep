@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Deploy Barkeep (pure package + realm) to the Gno.land testnet with gnokey.
 #
-#   ./deploy.sh <gnokey-key-name>
+#   ./deploy.sh <gnokey-key-name>            # v0 (first release)
+#   VERSION=v1 ./deploy.sh <gnokey-key-name> # v1 (current)
 #
 # The packages are deployed under the key's address-based namespace
 # (gno.land/p/<g1addr>/bounty/v0 and gno.land/r/<g1addr>/barkeep), so no
@@ -20,6 +21,12 @@ REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
 GAS_WANTED="${GAS_WANTED:-100000000}"
 GAS_FEE="${GAS_FEE:-$((GAS_WANTED / 1000))ugnot}"
 GNOKEY="${GNOKEY:-$(command -v gnokey || echo ./gnokey)}"
+VERSION="${VERSION:-v0}"
+case "$VERSION" in
+  v0) PKG_DIR=p/bounty/v0; REALM_DIR=r/barkeep;    PKG_SUB=bounty/v0; REALM_SUB=barkeep ;;
+  v1) PKG_DIR=p/bounty/v1; REALM_DIR=r/barkeep/v1; PKG_SUB=bounty/v1; REALM_SUB=barkeep/v1 ;;
+  *) echo "unknown VERSION $VERSION" >&2; exit 1 ;;
+esac
 SRC_NS="${SRC_NS:-$(sed -n 's#^module = "gno.land/r/\([^/]*\)/barkeep"#\1#p' r/barkeep/gnomod.toml)}"
 
 ADDR="$("$GNOKEY" list | sed -n "s/.*\. $KEY (local) - addr: \(g1[0-9a-z]*\).*/\1/p" | head -1)"
@@ -30,13 +37,16 @@ fi
 
 echo "Deployer:   $ADDR"
 echo "Chain:      $CHAIN_ID ($REMOTE)"
-echo "Package:    gno.land/p/$ADDR/bounty/v0"
-echo "Realm:      gno.land/r/$ADDR/barkeep"
+echo "Version:    $VERSION"
+echo "Package:    gno.land/p/$ADDR/$PKG_SUB"
+echo "Realm:      gno.land/r/$ADDR/$REALM_SUB"
 echo
 
 BUILD="$(mktemp -d)"
 trap 'rm -rf "$BUILD"' EXIT
-cp -R p r "$BUILD/"
+mkdir -p "$BUILD/pkg" "$BUILD/realm"
+cp "$PKG_DIR"/*.gno "$PKG_DIR"/gnomod.toml "$BUILD/pkg/"
+cp "$REALM_DIR"/*.gno "$REALM_DIR"/gnomod.toml "$BUILD/realm/"
 if [ "$SRC_NS" != "$ADDR" ]; then
   find "$BUILD" -type f \( -name '*.gno' -o -name 'gnomod.toml' \) -print0 |
     xargs -0 perl -pi -e "s#gno\.land/([pr])/\Q$SRC_NS\E/#gno.land/\$1/$ADDR/#g"
@@ -54,9 +64,10 @@ deploy() {
   echo
 }
 
-deploy "gno.land/p/$ADDR/bounty/v0" "$BUILD/p/bounty/v0"
+deploy "gno.land/p/$ADDR/$PKG_SUB" "$BUILD/pkg"
 echo "Waiting for the package to be enabled …"
 sleep 15
-deploy "gno.land/r/$ADDR/barkeep" "$BUILD/r/barkeep"
+deploy "gno.land/r/$ADDR/$REALM_SUB" "$BUILD/realm"
 
-echo "Done. Open: https://onyx.testnets.gno.land/r/$ADDR/barkeep"
+echo "Done. New packages are reviewed automatically before they are enabled (status: https://gpas.onyx.testnets.gno.land)."
+echo "Open: https://onyx.testnets.gno.land/r/$ADDR/$REALM_SUB"
