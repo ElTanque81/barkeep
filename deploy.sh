@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Deploy Barkeep (pure package + realm) to the Gno.land testnet with gnokey.
+# Deploy Barkeep (pure package + realm) to Gno.land with gnokey.
+# Testnet (default): onyx-1. Mainnet: CHAIN_ID=gnoland-1 REMOTE=https://rpc.gno.land:443
 #
 #   ./deploy.sh <gnokey-key-name>            # v0 (first release)
 #   VERSION=v1 ./deploy.sh <gnokey-key-name> # v1 (current)
@@ -18,6 +19,11 @@ fi
 
 CHAIN_ID="${CHAIN_ID:-onyx-1}"
 REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
+case "$CHAIN_ID" in
+  gnoland-1) WEB="https://gno.land" ;;
+  onyx-1)    WEB="https://onyx.testnets.gno.land" ;;
+  *)         WEB="${WEB:-}" ;;
+esac
 GAS_WANTED="${GAS_WANTED:-100000000}"
 GAS_FEE="${GAS_FEE:-$((GAS_WANTED / 1000))ugnot}"
 GNOKEY="${GNOKEY:-$(command -v gnokey || echo ./gnokey)}"
@@ -69,5 +75,5 @@ echo "Waiting for the package to be enabled …"
 sleep 15
 deploy "gno.land/r/$ADDR/$REALM_SUB" "$BUILD/realm"
 
-echo "Done. New packages are reviewed automatically before they are enabled (status: https://gpas.onyx.testnets.gno.land)."
-echo "Open: https://onyx.testnets.gno.land/r/$ADDR/$REALM_SUB"
+echo "Done. New packages are reviewed automatically before they are enabled."
+[ -n "$WEB" ] && echo "Open: $WEB/r/$ADDR/$REALM_SUB"
