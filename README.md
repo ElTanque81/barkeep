@@ -21,7 +21,15 @@ It ships as two pieces:
 
 ▶️ [Watch the demo on YouTube](https://youtu.be/KoQ4hDvsmLA) (3 min, recorded on a local gnodev devnet running the deployed code)
 
-## Live deployment (testnet `onyx-1`)
+## Mainnet deployment (`gnoland-1`)
+
+- Realm: [gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep/v1](https://gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep/v1)
+- Package: [gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v1](https://gno.land/p/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/bounty/v1)
+- Deploy txs: `SvfB4SpV501CssJxqS5L+FDUXCocwfdgalNEwdkqBho=` (package, height 2259048), `f1YfZajjVty0UmK0IJ9voKf/RoW5J8+Lsj2uLwVMnm0=` (realm, height 2259055)
+
+On mainnet, rewards are real GNOT.
+
+## Testnet deployment (`onyx-1`)
 
 **v1 (current)**
 - Realm: [onyx.testnets.gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep/v1](https://onyx.testnets.gno.land/r/g1vx95s9pfwpg2flkw6x8z35546espgqemks8zkm/barkeep/v1)
@@ -178,7 +186,8 @@ gno test -v ./p/bounty/v0 ./r/barkeep   # v0: 17 tests
 ```sh
 gnokey add mykey                 # create a key
 # fund it at https://faucet.gno.land (testnet)
-VERSION=v1 ./deploy.sh mykey     # deploys bounty/v1, then barkeep/v1
+VERSION=v1 ./deploy.sh mykey     # testnet: deploys bounty/v1, then barkeep/v1
+CHAIN_ID=gnoland-1 REMOTE=https://rpc.gno.land:443 VERSION=v1 ./deploy.sh mykey   # mainnet
 ```
 
 `deploy.sh` publishes under the key's address namespace (`gno.land/{p,r}/<g1…>/…`), so no name registration is needed.
